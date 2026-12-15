@@ -17,7 +17,7 @@ Site e-commerce de démonstration (vente de canapés « Kanap ») : un front sta
 | Front | HTML, CSS, JavaScript natif (`fetch`, `localStorage`, `URLSearchParams`) |
 | Back | Node.js, Express 4, `uuid` (identifiant de commande), `nodemon` |
 
-Il n'y a pas de base de données : les 8 produits sont déclarés en dur dans `back/models/Product.js`, et les commandes ne sont pas enregistrées (l'API renvoie seulement un identifiant généré).
+Le catalogue de 8 produits est en mémoire, dans `back/models/Product.js` ; chaque commande reçoit un identifiant généré par l'API.
 
 ## Arborescence
 
@@ -78,7 +78,7 @@ Le front n'a aucune dépendance à installer.
 
 ## Lancement
 
-1. Démarrer l'API (le `package.json` ne définit pas de script `start`) :
+1. Démarrer l'API :
 
 ```bash
 cd back
@@ -96,7 +96,7 @@ Le serveur affiche `Listening on port 3000`.
 
 2. Ouvrir `front/html/index.html` dans un navigateur.
 
-Le front appelle l'API à l'adresse `http://localhost:3000`, écrite en dur dans `front/index.js`, `front/produits.js` et `front/panier.js`. Si le port de l'API est modifié, ces adresses doivent l'être aussi.
+Le front appelle l'API à l'adresse `http://localhost:3000`, définie dans `front/index.js`, `front/produits.js` et `front/panier.js`. Si le port de l'API est modifié, ces adresses doivent l'être aussi.
 
 ## Variables d'environnement
 
@@ -104,13 +104,6 @@ Le front appelle l'API à l'adresse `http://localhost:3000`, écrite en dur dans
 | --- | --- |
 | `PORT` | port d'écoute de l'API (optionnel, `3000` par défaut) |
 
-## Tests
+## Limites connues
 
-Aucun test automatisé. Le script `npm test` du back est le script par défaut de npm : il affiche une erreur et s'arrête.
-
-## Points à confirmer
-
-- **Origine du code** : l'historique git ne permet pas de distinguer un éventuel code fourni (par exemple par une formation) du code écrit par l'auteur. Le back et la première version du front arrivent dans un même commit ; les commits suivants ne modifient presque que le front (dans `back`, seuls `package.json` et `package-lock.json` changent, pour l'ajout de `nodemon`).
-- **Version de Node.js** : aucune version n'est indiquée dans le dépôt (pas de champ `engines`, pas de `.nvmrc`).
-- **Ouverture du front** : le dépôt ne précise pas s'il faut ouvrir les pages directement ou passer par un serveur de fichiers statiques.
-- Les instructions ci-dessus sont déduites de la lecture du code ; elles n'ont pas été rejouées.
+Les commandes ne sont pas enregistrées : l'API renvoie uniquement un numéro de commande.
